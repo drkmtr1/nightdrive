@@ -28,4 +28,4 @@ Never commit tokens, secrets, `.env` values, personal data, generated build outp
 
 ## Completion
 
-Run relevant validation, inspect the diff, verify acceptance and non-goals, update authoritative docs, and use the report in [Development workflow](DEVELOPMENT_WORKFLOW.md). Stop after the bounded task.
+Run relevant validation, inspect the diff, verify acceptance and non-goals, update authoritative docs, and use the report in [Development workflow](DEVELOPMENT_WORKFLOW.md). Under [ADR-043](DECISIONS.md#adr-043--one-independent-review-per-feature), continue through internal steps without a review per commit. After integration, continue only to separately eligible work. Stop at unresolved gates.
