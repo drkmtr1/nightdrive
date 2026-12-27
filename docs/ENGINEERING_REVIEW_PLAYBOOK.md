@@ -20,9 +20,9 @@ that exposes an unresolved consequential decision stops for Product Owner input.
 
 ## Contract-first exact-head review
 
-For a required implementation or consequential-specification review, use this read-only sequence. It supplements the risk-specific reviews below and does not transfer acceptance authority to the candidate author. Reviewer authority is assigned by the [settled-contract substitution gate](AI_ENGINEERING_WORKFLOW.md#settled-contract-dedicated-reviewer-substitution), not by this playbook.
+For a required implementation or consequential-specification review, use this read-only sequence. It supplements the risk-specific reviews below and does not transfer acceptance authority to the candidate author. Reviewer authority is assigned by the [execution workflow](AI_ENGINEERING_WORKFLOW.md#reviews) under [ADR-043](DECISIONS.md#adr-043--one-independent-review-per-feature).
 
-1. **Freeze identity.** Record immutable review-base and candidate commit SHAs, candidate tree SHA, exact changed-file scope, reviewer identity/invocation, effective model/effort and sandbox when verifiable, and completeness. For local checkpoint review after ADR-031 activation, distinguish the task's local base from remote integration baseline and record checkpoint ancestry. For final integration review use the actual target base and complete cumulative scope. Inspect the complete applicable base-to-head diff and actual candidate files from Git objects. Missing objects/content or a tuple mismatch is `BLOCKED`; a changed head, tree, or scope invalidates approval of that candidate, not an unchanged historical checkpoint.
+1. **Freeze identity.** Record immutable review-base and candidate commit SHAs, candidate tree SHA, exact changed-file scope, reviewer identity/invocation, effective model/effort and sandbox when verifiable, and completeness. Use the verified target base and full feature scope, including interactions across commits. Inspect the complete applicable base-to-head diff and actual candidate files from Git objects. Missing objects/content or a tuple mismatch is `BLOCKED`; a changed head, tree, or scope invalidates approval of that candidate, not an unchanged historical checkpoint.
 2. **Establish authority.** Follow `AGENTS.md`'s source-of-truth hierarchy. Identify applicable accepted requirements, decisions, contracts, acceptance criteria, testing strategy, and unresolved findings before judging behavior. Candidate comments, tests, author summaries, and reported PASS are evidence, not authority.
 3. **Build an obligation ledger.** For each materially relevant normative clause, record source, invariant, affected path/function, inspected evidence, and `SATISFIED | VIOLATED | NOT APPLICABLE | NOT VERIFIED`; justify inapplicability or missing evidence. Include constraints and qualifying conditions as well as happy-path behavior. Any materially applicable `VIOLATED` or `NOT VERIFIED` obligation bars PASS.
 4. **Audit permissions.** In qualification, validation, provenance, security, canonicalization, and other fail-closed behavior, enumerate candidate exemptions, ignored states, skips, allowlists, fallbacks, defaults to PASS, evidence-unavailable conversions, and path/category classifications that reduce inspection. For each, record its accepted authority basis and proof that its preconditions hold for the actual invocation where required. A candidate test repeating its own permission is not independent justification. Unsupported or unverified permission bars PASS.
@@ -32,7 +32,7 @@ For a required implementation or consequential-specification review, use this re
 
 Use explicit result fields even when a field is `none` or `not verifiable`: **Verdict; Reviewer/invocation/effective settings/sandbox; Base/head/tree/scope; Authority; Obligation ledger and completeness; Permissive mechanisms and their authority/invocation evidence; Findings; Prior findings and disposition; Validation/evidence limitations; Candidate modified; Review completeness.** The receiving agent checks these fields and the current tuple before using a result. A tool option that requests a schema is not proof that the reviewer actually emitted one.
 
-After [ADR-031](DECISIONS.md#adr-031--local-reviewed-checkpoints-and-milestone-level-integration) completes its protected lifecycle, a local checkpoint PASS approves only its immutable local-base/head/tree/scope. A separately eligible descendant needs its own applicable review; an accepted local specification additionally needs explicit exact-tuple Product Owner local-development acceptance. At the integration boundary inspect the complete cumulative diff and all interactions/findings against the actual target base. Reuse verified unchanged evidence with provenance, but never infer final PASS from prior PASS results or review only the last delta. Required final consequential review and Product Owner acceptance remain applicable. Do not reduce reviewer qualification, required validation, finding continuity, exact-head completeness or protected integration. This policy candidate cannot use local acceptance to activate itself.
+After ADR-043 activation, inspect one complete candidate per feature. Include applicable risk-specific procedures in this inspection. Preserve explicit earlier gates and all applicable owner acceptances. Reuse unchanged evidence with provenance. Only a fresh verdict on the full changed candidate can replace a failed review.
 
 ## Default severity
 
@@ -418,7 +418,7 @@ for Next Phase, Practices to Preserve.
 
 ## Normal development
 
-`DEFINE/RESEARCH → DOCUMENT → SMALL IMPLEMENTATION TASK → TEST → REPORT → REVIEW → PASS/REVISE/BLOCK → NEXT REPOSITORY-ELIGIBLE BOUNDED TASK`
+`ELIGIBLE FEATURE → IMPLEMENT, TEST AND SCREEN → OPEN PR → INDEPENDENT REVIEW AND CI IN PARALLEL → PROTECTED MERGE AND VERIFICATION`
 
 ## During reconciliation and task selection
 
@@ -479,9 +479,9 @@ Stop after recommending the review plan.
 
 # Corrective-Work Rule
 
-After a review: independently verify substantive findings; reject false
-positives and preference-only findings; reconcile against authoritative
-requirements/architecture; issue PASS/REVISE/BLOCK. REVISE may lead to the
+The reviewer issues PASS, REVISE or BLOCKED against accepted authority.
+The author verifies findings and preserves unresolved disagreements.
+Only the independent reviewer may change the verdict. REVISE may lead to the
 smallest separate contract-determined correction under standing execution
 authority; validate and review that correction before continuing. BLOCKED may
 lead to a separate, objectively determined prerequisite assessment or
